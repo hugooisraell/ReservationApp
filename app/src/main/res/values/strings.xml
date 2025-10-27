@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">YourReservation</string>
+
+    <string name="user_icon">User Icon</string>
+    <string name="user_name">Username</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="signup">Signup</string>
+
+    <string name="reservations">Reservations</string>
+    <string name="notifications">Notifications</string>
+    <string name="profile">Profile</string>
+    <string name="map">Map</string>
+    <string name="app_information">Information</string>
+
+    <string name="profile_icon">Profile Icon</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="email_address">Email</string>
+    <string name="phone">Phone</string>
+    <string name="save">Save</string>
+
+    <string name="calendar_icon">Calendar Icon</string>
+    <string name="add_reservation">Add Reservation</string>
+
+    <string name="title">Title</string>
+    <string name="date">Date</string>
+
+    <string name="information_icon">Information Icon</string>
+    <string name="information">Information</string>
+    <string name="information_text">
+        1. Objetivo\n
+        La aplicación permite a los empleados reservar salas de reuniones de forma rápida y eficiente.\n\n
+        2. Alcance\n
+        Aplica a todos los empleados con acceso a la aplicación.\n\n
+        3. Requisitos de Uso\n
+        - Solo usuarios autorizados pueden reservar.\n
+        - Mantener confidenciales las credenciales.\n\n
+        4. Procedimiento de Reserva\n
+        - Indicar sala, fecha y hora.\n
+        - Confirmar la reserva; las no confirmadas pueden ser canceladas.\n\n
+        5. Modificación y Cancelación\n
+        - Cancelar o modificar con al menos 1 hora de anticipación.\n
+        - Incumplimientos pueden afectar reservas futuras.\n\n
+        6. Uso Responsable de las Salas\n
+        - Uso exclusivo para reuniones de la empresa.\n
+        - Dejar la sala limpia y reportar incidencias.\n\n
+        7. Prioridad de Reservas\n
+        - La app aplica reglas según jerarquía o tipo de reunión.\n
+        - Conflictos se resuelven automáticamente.\n\n
+        8. Seguridad y Privacidad\n
+        - Información manejada de forma confidencial.\n
+        - No compartir credenciales.\n\n
+        9. Incumplimiento del Reglamento\n
+        - Uso indebido puede generar sanciones internas.\n\n
+        10. Vigencia y Actualización\n
+        - El reglamento entra en vigor desde su publicación y puede actualizarse.
+    </string>
+
+</resources>
