@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/white"
@@ -30,10 +31,12 @@
         android:background="@drawable/bd_rounded_three"
         android:autofillHints="date"
         android:hint="@string/date"
-        android:inputType="date"
+        android:focusable="false"
+        android:inputType="none"
         android:textColor="@color/black"
         android:textColorHint="@color/black"
-        android:textSize="20sp" />
+        android:textSize="20sp"
+        tools:ignore="TextFields" />
 
     <EditText
         android:id="@+id/time_et"
@@ -44,9 +47,11 @@
         android:background="@drawable/bd_rounded_three"
         android:autofillHints="time"
         android:hint="@string/time"
-        android:inputType="time"
+        android:focusable="false"
+        android:inputType="none"
         android:textColor="@color/black"
         android:textColorHint="@color/black"
-        android:textSize="20sp" />
+        android:textSize="20sp"
+        tools:ignore="TextFields"/>
 
 </LinearLayout>

@@ -29,17 +29,6 @@
         android:textSize="20sp" />
 
     <Button
-        android:id="@+id/notifications_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:padding="12dp"
-        android:backgroundTint="#30523B"
-        android:text="@string/notifications"
-        android:textColor="@color/white"
-        android:textSize="20sp" />
-
-    <Button
         android:id="@+id/profile_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,17 +36,6 @@
         android:padding="12dp"
         android:backgroundTint="#30523B"
         android:text="@string/profile"
-        android:textColor="@color/white"
-        android:textSize="20sp" />
-
-    <Button
-        android:id="@+id/map_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:padding="12dp"
-        android:backgroundTint="#30523B"
-        android:text="@string/map"
         android:textColor="@color/white"
         android:textSize="20sp" />
 
