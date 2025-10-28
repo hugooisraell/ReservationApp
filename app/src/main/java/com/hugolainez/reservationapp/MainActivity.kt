@@ -6,7 +6,8 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import android.util.Log
+import android.widget.Toast
+import androidx.core.content.edit
 
 class MainActivity : AppCompatActivity() {
 
@@ -20,6 +21,15 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        val prefs = getSharedPreferences("session", MODE_PRIVATE)
+        val currentUser = prefs.getString("currentUser", null)
+
+        if (currentUser != null) {
+            startActivity(Intent(this, HomeActivity::class.java))
+            finish()
+            return
+        }
+
         usernameInput = findViewById(R.id.username_input)
         passwordInput = findViewById(R.id.password_input)
         loginBtn = findViewById(R.id.login_btn)
@@ -29,9 +39,27 @@ class MainActivity : AppCompatActivity() {
             val username = usernameInput.text.trim().toString()
             val password = passwordInput.text.trim().toString()
 
-            Log.i("Test Credentials", "Username : $username and Password : $password")
+            if (username.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Enter your username and password", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            startActivity(Intent(this, HomeActivity::class.java))
+            val users = UserStore.getAllUsers(this)
+            val userFound = users.find { it.username == username && it.password == password }
+
+            if (userFound != null) {
+                Toast.makeText(this, "Welcome ${userFound.firstName}", Toast.LENGTH_SHORT).show()
+
+                // Save user in session
+                val prefs = getSharedPreferences("session", MODE_PRIVATE)
+                prefs.edit { putString("currentUser", userFound.username) }
+
+                // Open Home
+                startActivity(Intent(this, HomeActivity::class.java))
+                finish() // So that you cannot return to the login page with “back”
+            } else {
+                Toast.makeText(this, "Incorrect credentials", Toast.LENGTH_SHORT).show()
+            }
         }
 
         signupBtn.setOnClickListener {

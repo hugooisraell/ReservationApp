@@ -6,7 +6,6 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.edit
 
 class ProfileActivity : AppCompatActivity() {
 
@@ -27,24 +26,46 @@ class ProfileActivity : AppCompatActivity() {
         phone = findViewById(R.id.phone_edit)
         saveBtn = findViewById(R.id.save_btn)
 
-        val prefs = getSharedPreferences("profile", MODE_PRIVATE)
+        val prefs = getSharedPreferences("session", MODE_PRIVATE)
+        val currentUser = prefs.getString("currentUser", null)
+
+        if (currentUser == null) {
+            finish() // If there is no user logged in, we exit
+            return
+        }
+
+        val users = UserStore.getAllUsers(this)
+        val user = users.find { it.username == currentUser } ?: return
 
         prefs.apply {
-            firstName.setText(getString("firstname", ""))
-            lastName.setText(getString("lastname", ""))
-            email.setText(getString("email", ""))
-            phone.setText(getString("phone", ""))
+            firstName.setText(getString("firstname", user.firstName))
+            lastName.setText(getString("lastname", user.lastName))
+            email.setText(getString("email", user.email))
+            phone.setText(getString("phone", user.phone))
         }
 
         saveBtn.setOnClickListener {
-            prefs.edit {
-                putString("firstname", firstName.text.toString())
-                putString("lastname", lastName.text.toString())
-                putString("email", email.text.toString())
-                putString("phone", phone.text.toString())
-            }
+            val newFirstName = firstName.text.toString().trim()
+            val newLastName = lastName.text.toString().trim()
+            val newEmail = email.text.toString().trim()
+            val newPhone = phone.text.toString().trim()
 
-            Toast.makeText(this, "Saved changes", Toast.LENGTH_SHORT).show()
+            val users = UserStore.getAllUsers(this)
+            val index = users.indexOfFirst { it.username == currentUser }
+
+            if (index != -1) {
+                val updatedUser = users[index].copy(
+                    firstName = newFirstName,
+                    lastName = newLastName,
+                    email = newEmail,
+                    phone = newPhone
+                )
+
+                users[index] = updatedUser
+                UserStore.saveUsers(this, users)
+
+                Toast.makeText(this, "Saved changes", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }

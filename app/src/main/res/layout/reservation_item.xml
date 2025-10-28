@@ -9,12 +9,24 @@
     android:padding="20dp">
 
     <TextView
-        android:id="@+id/reservation_title_tv"
+        android:id="@+id/reservation_user_tv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="20dp"
         android:background="@drawable/bd_rounded_three"
-        android:text="@string/title"
+        android:text="@string/user"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/reservation_room_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:padding="20dp"
+        android:background="@drawable/bd_rounded_three"
+        android:text="@string/room"
         android:textStyle="bold"
         android:textColor="@color/black"
         android:textSize="20sp" />
@@ -23,12 +35,56 @@
         android:id="@+id/reservation_date_tv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="16dp"
         android:padding="20dp"
         android:background="@drawable/bd_rounded_three"
         android:text="@string/date"
         android:textStyle="bold"
         android:textColor="@color/black"
         android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/reservation_time_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:padding="20dp"
+        android:background="@drawable/bd_rounded_three"
+        android:text="@string/time"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:textSize="20sp" />
+
+    <LinearLayout
+        style="?android:attr/buttonBarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:padding="16dp"
+        android:gravity="end">
+
+        <Button
+            android:id="@+id/edit_reservation_btn"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:backgroundTint="@color/black"
+            android:text="@string/edit"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/delete_reservation_btn"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:backgroundTint="@color/black"
+            android:text="@string/delete"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+    </LinearLayout>
 
 </LinearLayout>

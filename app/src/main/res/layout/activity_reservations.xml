@@ -40,7 +40,7 @@
         android:layout_marginTop="32dp"
         android:padding="16dp"
         android:backgroundTint="@color/black"
-        android:text="@string/add_reservation"
+        android:text="@string/add"
         android:textColor="@color/white"
         android:textSize="20sp" />
 

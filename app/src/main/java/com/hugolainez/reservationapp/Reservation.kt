@@ -1,4 +1,8 @@
+package com.hugolainez.reservationapp
 data class Reservation(
-    val title: String,
-    val date: String
+    val id: String,
+    val user: String,
+    val room: String,
+    val date: String,
+    val time: String
 )
